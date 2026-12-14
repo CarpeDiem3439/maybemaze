@@ -1,0 +1,10 @@
+name: PDAC real-run evidence
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify-public-page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check_real_evidence.py
